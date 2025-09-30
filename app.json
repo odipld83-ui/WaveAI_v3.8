@@ -1,0 +1,45 @@
+{
+  "name": "WaveAI v3 Ultimate",
+  "description": "Plateforme IA multi-utilisateurs avec 5 agents spécialisés, reconnaissance vocale et import documents",
+  "logo": "https://via.placeholder.com/200x200/4A90E2/FFFFFF?text=WaveAI",
+  "keywords": ["flask", "ai", "chatbot", "openai", "anthropic", "voice-recognition"],
+  "success_url": "/",
+  "env": {
+    "FLASK_APP": {
+      "description": "Flask application entry point",
+      "value": "app.py"
+    },
+    "FLASK_ENV": {
+      "description": "Flask environment",
+      "value": "production"
+    },
+    "PORT": {
+      "description": "Port for the application",
+      "value": "10000"
+    },
+    "PYTHON_VERSION": {
+      "description": "Python version",
+      "value": "3.11.0"
+    },
+    "OPENAI_API_KEY": {
+      "description": "OpenAI API Key (optional - can be configured later)",
+      "required": false
+    },
+    "ANTHROPIC_API_KEY": {
+      "description": "Anthropic API Key (optional - can be configured later)", 
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "free"
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "stack": "heroku-22"
+}

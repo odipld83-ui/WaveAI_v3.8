@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paramètres - WaveAI v3 Ultimate</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.1rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: #4299e1;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .api-section {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .api-section:hover {
+            border-color: #4299e1;
+            box-shadow: 0 5px 15px rgba(66, 153, 225, 0.1);
+        }
+
+        .api-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .api-icon {
+            font-size: 2rem;
+        }
+
+        .api-title {
+            flex: 1;
+        }
+
+        .api-title h3 {
+            color: #2d3748;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .api-title p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-inactive {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3182ce;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+
+        .api-instructions {
+            background: #edf2f7;
+            border-left: 4px solid #4299e1;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .api-instructions h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .api-instructions p {
+            color: #4a5568;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .api-instructions a {
+            color: #4299e1;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .api-instructions a:hover {
+            text-decoration: underline;
+        }
+
+        .feature-highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .feature-highlight h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .feature-highlight p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .api-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌊 Paramètres WaveAI</h1>
+            <p>Configurez vos APIs d'intelligence artificielle</p>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="/chat" class="nav-btn">💬 Retour au Chat</a>
+            <a href="/logout" class="nav-btn" style="background: #f56565;">🚪 Déconnexion</a>
+        </div>
+
+        <!-- OpenAI Configuration -->
+        <div class="api-section" id="openai-section">
+            <div class="api-header">
+                <div class="api-icon">🤖</div>
+                <div class="api-title">
+                    <h3>OpenAI (GPT-3.5/4)</h3>
+                    <p>L'IA conversationnelle la plus avancée au monde</p>
+                </div>
+                <div class="status-badge" id="openai-status">
+                    {% if configs.get('openai') %}
+                        <span class="status-active">Configuré</span>
+                    {% else %}
+                        <span class="status-inactive">Non configuré</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="openai-key">Clé API OpenAI</label>
+                <input type="password" 
+                       id="openai-key" 
+                       class="form-control" 
+                       placeholder="sk-..." 
+                       value="{% if configs.get('openai') %}{{ '●' * 20 }}{% endif %}">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="testAPI('openai')">🔧 Tester</button>
+                <button class="btn btn-primary" onclick="saveAPI('openai')">💾 Sauvegarder</button>
+            </div>
+
+            <div class="alert" id="openai-alert"></div>
+
+            <div class="api-instructions">
+                <h4>📋 Comment obtenir votre clé OpenAI :</h4>
+                <p>1. Rendez-vous sur <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com</a></p>
+                <p>2. Créez un compte ou connectez-vous</p>
+                <p>3. Cliquez sur "Create new secret key"</p>
+                <p>4. Copiez la clé et collez-la ici</p>
+            </div>
+        </div>
+
+        <!-- Anthropic Configuration -->
+        <div class="api-section" id="anthropic-section">
+            <div class="api-header">
+                <div class="api-icon">🧠</div>
+                <div class="api-title">
+                    <h3>Anthropic (Claude)</h3>
+                    <p>IA éthique et sûre pour des conversations approfondies</p>
+                </div>
+                <div class="status-badge" id="anthropic-status">
+                    {% if configs.get('anthropic') %}
+                        <span class="status-active">Configuré</span>
+                    {% else %}
+                        <span class="status-inactive">Non configuré</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="anthropic-key">Clé API Anthropic</label>
+                <input type="password" 
+                       id="anthropic-key" 
+                       class="form-control" 
+                       placeholder="sk-ant-..." 
+                       value="{% if configs.get('anthropic') %}{{ '●' * 20 }}{% endif %}">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="testAPI('anthropic')">🔧 Tester</button>
+                <button class="btn btn-primary" onclick="saveAPI('anthropic')">💾 Sauvegarder</button>
+            </div>
+
+            <div class="alert" id="anthropic-alert"></div>
+
+            <div class="api-instructions">
+                <h4>📋 Comment obtenir votre clé Anthropic :</h4>
+                <p>1. Visitez <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>
+                <p>2. Créez un compte Anthropic</p>
+                <p>3. Allez dans API Keys</p>
+                <p>4. Générez une nouvelle clé API</p>
+            </div>
+        </div>
+
+        <!-- Llama Configuration (NOUVEAU) -->
+        <div class="api-section" id="llama-section">
+            <div class="api-header">
+                <div class="api-icon">🦙</div>
+                <div class="api-title">
+                    <h3>Meta Llama (Nouveau !)</h3>
+                    <p>Modèles open-source de Meta via Hugging Face</p>
+                </div>
+                <div class="status-badge" id="llama-status">
+                    {% if configs.get('llama') %}
+                        <span class="status-active">Configuré</span>
+                    {% else %}
+                        <span class="status-inactive">Non configuré</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="llama-key">Token Hugging Face (pour Llama)</label>
+                <input type="password" 
+                       id="llama-key" 
+                       class="form-control" 
+                       placeholder="hf_..." 
+                       value="{% if configs.get('llama') %}{{ '●' * 20 }}{% endif %}">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="testAPI('llama')">🔧 Tester</button>
+                <button class="btn btn-primary" onclick="saveAPI('llama')">💾 Sauvegarder</button>
+            </div>
+
+            <div class="alert" id="llama-alert"></div>
+
+            <div class="api-instructions">
+                <h4>📋 Comment obtenir votre token Hugging Face :</h4>
+                <p>1. Créez un compte sur <a href="https://huggingface.co" target="_blank">huggingface.co</a></p>
+                <p>2. Allez dans Settings → Access Tokens</p>
+                <p>3. Créez un nouveau token avec les permissions "Read"</p>
+                <p>4. Acceptez la licence des modèles Llama si nécessaire</p>
+                <p><strong>Note :</strong> Les modèles Llama nécessitent une demande d'accès sur Hugging Face</p>
+            </div>
+        </div>
+
+        <!-- Feature Highlight -->
+        <div class="feature-highlight">
+            <h3>🚀 Système IA Intelligent</h3>
+            <p>
+                WaveAI utilise un système de fallback automatique : si votre API préférée échoue, 
+                le système basculera automatiquement vers une autre API disponible, puis vers l'IA hors ligne 
+                pour garantir une réponse en permanence.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentTests = new Set();
+
+        // Fonction pour tester une API
+        async function testAPI(provider) {
+            if (currentTests.has(provider)) return;
+            
+            const keyInput = document.getElementById(`${provider}-key`);
+            const alertDiv = document.getElementById(`${provider}-alert`);
+            const testBtn = document.querySelector(`#${provider}-section .btn-secondary`);
+            
+            const apiKey = keyInput.value.trim();
+            if (!apiKey || apiKey.startsWith('●')) {
+                showAlert(provider, 'Veuillez entrer une clé API valide', 'error');
+                return;
+            }
+
+            currentTests.add(provider);
+            testBtn.innerHTML = '<span class="spinner"></span>Test en cours...';
+            testBtn.classList.add('loading');
+
+            try {
+                const response = await fetch('/api/test_api', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        provider: provider,
+                        api_key: apiKey
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.valid) {
+                    showAlert(provider, `✅ ${result.message}`, 'success');
+                    updateStatus(provider, true);
+                } else {
+                    showAlert(provider, `❌ ${result.message}`, 'error');
+                    updateStatus(provider, false);
+                }
+            } catch (error) {
+                console.error('Erreur test API:', error);
+                showAlert(provider, '❌ Erreur de connexion au serveur', 'error');
+            } finally {
+                currentTests.delete(provider);
+                testBtn.innerHTML = '🔧 Tester';
+                testBtn.classList.remove('loading');
+            }
+        }
+
+        // Fonction pour sauvegarder une API
+        async function saveAPI(provider) {
+            const keyInput = document.getElementById(`${provider}-key`);
+            const alertDiv = document.getElementById(`${provider}-alert`);
+            const saveBtn = document.querySelector(`#${provider}-section .btn-primary`);
+            
+            const apiKey = keyInput.value.trim();
+            if (!apiKey) {
+                showAlert(provider, 'Veuillez entrer une clé API', 'error');
+                return;
+            }
+
+            // Ne pas essayer de sauvegarder si c'est des points masqués
+            if (apiKey.startsWith('●')) {
+                showAlert(provider, 'Configuration déjà sauvegardée', 'success');
+                return;
+            }
+
+            saveBtn.innerHTML = '<span class="spinner"></span>Sauvegarde...';
+            saveBtn.classList.add('loading');
+
+            try {
+                const response = await fetch('/api/save_api_config', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        provider: provider,
+                        api_key: apiKey
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showAlert(provider, `✅ ${result.message}`, 'success');
+                    updateStatus(provider, true);
+                    // Masquer la clé après sauvegarde
+                    keyInput.value = '●'.repeat(20);
+                } else {
+                    showAlert(provider, `❌ ${result.error}`, 'error');
+                }
+            } catch (error) {
+                console.error('Erreur sauvegarde:', error);
+                showAlert(provider, '❌ Erreur de sauvegarde', 'error');
+            } finally {
+                saveBtn.innerHTML = '💾 Sauvegarder';
+                saveBtn.classList.remove('loading');
+            }
+        }
+
+        // Fonction pour afficher les alertes
+        function showAlert(provider, message, type) {
+            const alertDiv = document.getElementById(`${provider}-alert`);
+            alertDiv.className = `alert alert-${type === 'error' ? 'error' : 'success'}`;
+            alertDiv.textContent = message;
+            alertDiv.style.display = 'block';
+
+            // Masquer l'alerte après 5 secondes
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Fonction pour mettre à jour le statut
+        function updateStatus(provider, isActive) {
+            const statusBadge = document.getElementById(`${provider}-status`);
+            statusBadge.innerHTML = isActive ? 
+                '<span class="status-active">Configuré</span>' :
+                '<span class="status-inactive">Non configuré</span>';
+        }
+
+        // Gestion des entrées clavier
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                const activeElement = document.activeElement;
+                if (activeElement && activeElement.classList.contains('form-control')) {
+                    const provider = activeElement.id.split('-')[0];
+                    testAPI(provider);
+                }
+            }
+        });
+
+        // Animation des sections au scroll
+        function animateOnScroll() {
+            const sections = document.querySelectorAll('.api-section');
+            sections.forEach((section, index) => {
+                section.style.animationDelay = `${index * 0.1}s`;
+            });
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            animateOnScroll();
+            
+            // Focus sur le premier champ vide
+            const inputs = document.querySelectorAll('.form-control');
+            for (let input of inputs) {
+                if (!input.value || !input.value.startsWith('●')) {
+                    input.focus();
+                    break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
